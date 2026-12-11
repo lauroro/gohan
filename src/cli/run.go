@@ -26,21 +26,16 @@ func Run(args []string) error {
 		return nil
 	}
 
-	if args[0] == "--version" {
-		version()
-		return nil
-	}
-
 	if args[0] == "--help" || args[0] == "-h" {
 		printHelp()
 		return nil
 	}
 
-	name := args[0]
+	cmdInput := args[0]
 
-	cmd := findCommand(name)
+	cmd := findCommand(cmdInput)
 	if cmd == nil {
-		return fmt.Errorf("unknown command: %s", name)
+		return fmt.Errorf("unknown command: %s", cmdInput)
 	}
 
 	if len(args) > 1 && (args[1] == "--help" || args[1] == "-h") {

@@ -28,11 +28,9 @@ var commands = []Command{
 			if err != nil {
 				return err
 			}
-
 			for _, p := range list {
 				fmt.Println(p)
 			}
-
 			return nil
 		},
 	},
@@ -44,6 +42,14 @@ var commands = []Command{
 		RequiredArg:    true,
 		Run: func(arg string) error {
 			return actions.Init(arg, env.BuildPaths())
+		},
+	},
+	{
+		Name:        "version",
+		Description: "Print gohan version",
+		Run: func(arg string) error {
+			actions.Version()
+			return nil
 		},
 	},
 }
