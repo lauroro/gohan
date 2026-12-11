@@ -72,11 +72,17 @@ Example structure:
 ```
 ~/.config/gohan/
 ├── config.yaml
-└── palettes/
-    ├── nord.yaml
-    ├── gruvbox-dark-hard.yaml
-    └── dracula.yaml
+├── palettes/
+│   ├── nord.yaml
+│   ├── gruvbox-dark-hard.yaml
+│   └── dracula.yaml
+└── state/
+    └── current-palette.yaml
 ```
+
+The `config.yaml` file contains gohan's configuration, while `palettes/` stores the available color palettes.
+
+The `state/` directory is used by gohan to store its current state. Its contents are described in the following sections.
 
 ### Configuration file
 `config.yaml` must contain a list of `targets` (files to process). It may also include a list of `commands` to run after processing and an optional `features` section.
@@ -178,9 +184,9 @@ focus-ring {
 ### Current palette file
 gohan stores the current palette at:
 ```
-$XDG_STATE_HOME/gohan/current.yaml
+$XDG_CONFIG_HOME/gohan/state/current-palette.yaml
 ```
-(default: `~/.local/state/gohan/current.yaml`)
+(default: ~/.config/gohan/state/current-palette.yaml)
 This file is used to map colors to base keys when applying a new palette.
 
 ## Initial setup
