@@ -18,7 +18,6 @@ type Paths struct {
 // It reads:
 // - $HOME (required, assumed to be non-empty)
 // - $XDG_CONFIG_HOME (defaults to $HOME/.config if unset or empty)
-// - $XDG_STATE_HOME (defaults to $HOME/.local/state if unset or empty)
 //
 // The returned Paths struct contains:
 // - Home: path to the home directory
@@ -32,14 +31,13 @@ func BuildPaths() Paths {
 	home := env("HOME", "")
 
 	xdgConfigDir := env("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
-	xdgStateDir := env("XDG_STATE_HOME", filepath.Join(home, ".local", "state"))
 
 	gohanDir := filepath.Join(xdgConfigDir, "gohan")
 
 	return Paths{
 		Home:               home,
 		ConfigFile:         filepath.Join(gohanDir, "config.yaml"),
-		CurrentPaletteFile: filepath.Join(xdgStateDir, "gohan", "current.yaml"),
+		CurrentPaletteFile: filepath.Join(gohanDir, "state", "current-palette.yaml"),
 		PalettesDir:        filepath.Join(gohanDir, "palettes"),
 	}
 }

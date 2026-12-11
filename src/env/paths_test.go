@@ -11,7 +11,6 @@ import (
 func TestBuildPaths_WithAllEnvVars(t *testing.T) {
 	t.Setenv("HOME", "/home/test")
 	t.Setenv("XDG_CONFIG_HOME", "/custom/config")
-	t.Setenv("XDG_STATE_HOME", "/custom/state")
 
 	result := BuildPaths()
 
@@ -19,7 +18,7 @@ func TestBuildPaths_WithAllEnvVars(t *testing.T) {
 		t.Errorf("unexpected ConfigFile: %s", result.ConfigFile)
 	}
 
-	if result.CurrentPaletteFile != "/custom/state/gohan/current.yaml" {
+	if result.CurrentPaletteFile != "/custom/config/gohan/state/current-palette.yaml" {
 		t.Errorf("unexpected CurrentPaletteFile: %s", result.CurrentPaletteFile)
 	}
 
@@ -32,7 +31,6 @@ func TestBuildPaths_WithFallbacks(t *testing.T) {
 	t.Setenv("HOME", "/home/test")
 
 	os.Unsetenv("XDG_CONFIG_HOME")
-	os.Unsetenv("XDG_STATE_HOME")
 
 	result := BuildPaths()
 
@@ -40,7 +38,7 @@ func TestBuildPaths_WithFallbacks(t *testing.T) {
 		t.Errorf("unexpected ConfigFile: %s", result.ConfigFile)
 	}
 
-	if result.CurrentPaletteFile != "/home/test/.local/state/gohan/current.yaml" {
+	if result.CurrentPaletteFile != "/home/test/.config/gohan/state/current-palette.yaml" {
 		t.Errorf("unexpected CurrentPaletteFile: %s", result.CurrentPaletteFile)
 	}
 
